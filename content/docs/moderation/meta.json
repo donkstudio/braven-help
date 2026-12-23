@@ -1,5 +1,13 @@
 {
   "title": "Moderation",
-  "pages": ["actions", "records", "automod", "raid"],
+  "pages": [
+    "actions",
+    "warnings",
+    "records",
+    "automod",
+    "raid",
+    "anti-nuke",
+    "server-log"
+  ],
   "icon": "Shield"
 }

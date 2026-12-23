@@ -1,0 +1,110 @@
+---
+title: Server log
+description: "Post deleted messages, joins, role changes and more to a staff channel."
+---
+
+Someone deletes a message and claims they never sent it. A channel vanishes overnight.
+A role changes and nobody owns up. The server log posts these to a channel as they
+happen, so you do not have to guess.
+
+It is **free on every plan**, and off until you turn it on.
+
+## Setting it up
+
+The quickest way is one command, which sends everything to one channel:
+
+```
+/logging all channel:#server-log
+```
+
+Or pick a channel for each kind of event with `/logging set`, or on the **Server log**
+page of the [dashboard](https://bravenbot.com/dashboard).
+
+| Category | What it posts |
+| --- | --- |
+| **Messages** | Edited and deleted messages, including what they said. |
+| **Members** | Joining, leaving, nicknames and role changes. |
+| **Moderation** | Bans, unbans, kicks and timeouts done by hand or by other bots. |
+| **Channels** | Channels created, changed or deleted. |
+| **Roles** | Roles created, changed or deleted. |
+| **Voice** | Joining, leaving and moving between voice channels. |
+| **Server** | Settings, emoji, webhooks and invites. |
+
+What Braven's own moderation commands do is in your moderation log instead, so
+nothing is posted twice.
+
+<Callout title="Use a channel only staff can see" type="warn">
+  The Messages category shows what people deleted and edited, **including in private
+  channels**. Anyone who can read the log channel can read that. Ignore a private channel
+  to keep it out.
+</Callout>
+
+## Give Braven View Audit Log
+
+Discord tells Braven *what* happened. Its audit log says *who* did it. Without the
+**View Audit Log** permission, the log cannot name who deleted a channel or changed a
+role.
+
+If you added Braven before this feature existed, it probably does not have it yet:
+**Server Settings → Roles → Braven → View Audit Log**. `/logging status` tells you.
+
+Now and then Discord does not say who did something, even with the permission. Those
+entries say so.
+
+## Tickets are left out
+
+What people write in a ticket is never posted, whether they edit it or delete it. A
+ticket is private, and more people can usually read a log channel. You do not have to
+set anything up.
+
+## Keeping it quiet
+
+- **Ignore a channel** and nothing in it is logged. Ignore a category and that covers
+  every channel inside.
+- **Ignore a role** and nothing its members do in messages, in voice or to their
+  profile is logged.
+- **Bots are ignored** unless you say otherwise, for the same three.
+
+Bans, role changes and server settings are always logged. Ignoring someone does not
+hide those.
+
+<Callout title="Messages Braven had not seen">
+  Discord does not say who wrote a deleted message, only that it is gone. If Braven had
+  not seen it, for example because it is older than Braven's last restart, the log shows
+  that something was deleted but not the text or the author. Braven then cannot tell that
+  the author was a bot or had an ignored role, so it is posted anyway. Ignored channels
+  still work.
+</Callout>
+
+## History
+
+On Pro and Elite, the dashboard also keeps a searchable history of the last **30
+days**: who, what, where and when. Filter it by person, by what it happened to, or by
+date.
+
+**What people wrote is never stored.** Deleted and edited messages go to your Discord
+channel and nowhere else, so they are not in the history. It starts from the day you
+have both the plan and the log on; earlier events are not filled in.
+
+## Nothing is being posted
+
+1. `/logging status` shows each category, its channel and its last error.
+2. Braven needs View Channel, Send Messages and Embed Links in that channel.
+3. The channel may have been deleted. Pick another one.
+4. The channel or role may be on the ignore list, or it happened in a ticket.
+5. After Discord refuses a post, Braven leaves that channel alone for 5 minutes. Saving
+   the setting again makes it try straight away.
+
+## Commands
+
+### `/logging`
+
+Post what happens in this server to a channel
+
+| Subcommand | What it does |
+| --- | --- |
+| `/logging all` | Turn the log on and send everything to one channel |
+| `/logging set` | Turn one kind of event on or off, or move it to another channel |
+| `/logging ignore` | Leave a channel, a category or a role out of the log |
+| `/logging bots` | Whether to leave bots out of the log |
+| `/logging status` | What is logged, where, and what is going wrong |
