@@ -1,0 +1,131 @@
+---
+title: Anti-nuke
+description: "Stop one person or bot from tearing your server down in a few minutes."
+---
+
+<Callout>This is a **Pro** feature. `/subscribe` to enable it.</Callout>
+
+A staff member's account gets stolen, or someone leaves angry, and within a minute
+the channels are gone and half the server is banned. Anti-nuke watches for one person
+doing too much too fast, and stops them.
+
+It is off until the **server owner** turns it on.
+
+## Setting it up
+
+1. Give Braven **View Audit Log** in **Server Settings → Roles**. Without it, Anti-nuke
+   only sees bans and kicks made through Braven.
+2. Drag Braven's role **above your staff roles**. Discord will not let a bot act on
+   anyone whose role is above its own.
+3. Turn it on with `/antinuke on`, or on the **Anti-nuke** page of the
+   [dashboard](https://bravenbot.com/dashboard).
+4. Choose what happens when someone goes too far. It starts on **Tell me**, which
+   changes nothing in your server.
+
+## What Braven does
+
+| Choice | What happens |
+| --- | --- |
+| **Tell me** | Braven posts an alert and messages you. Nothing else. |
+| **Remove their roles** | Braven takes every role it can. You can give them back in one click. |
+| **Kick them** | They are removed, and can join again with an invite. |
+| **Ban them** | They are removed until you unban them. |
+
+**Remove their roles** is the one to pick if you are unsure. It stops the damage, and a
+false alarm costs you one click. It does not always leave someone powerless:
+
+- They keep whatever **@everyone** is allowed, and whatever a channel's own permissions
+  allow **them by name**.
+- Someone with no role Braven can take is kicked instead.
+- Bots are kicked too, because Discord does not let anyone remove a bot's own role.
+
+The alert goes to your moderation log, or to another channel you pick. Braven also
+messages the server owner **when their DMs allow it**. If yours are closed, make sure an
+alert channel is set.
+
+If Braven cannot stop someone, the alert says why. While they keep going, it tries again
+about every 30 seconds, so moving its role up helps at once.
+
+## Limits
+
+Each limit is how many times one person can do something in 5 minutes before Braven
+acts. The defaults suit most servers.
+
+| What | Limit |
+| --- | --- |
+| Channels deleted | 3 |
+| Channels created | 10 |
+| Roles deleted | 3 |
+| Roles created | 10 |
+| Members banned | 10 |
+| Members kicked | 10 |
+| Webhooks created | 5 |
+| Bots added | 1, so every new bot |
+| Powerful permissions given | 3 |
+
+Set a limit to **0** to turn that check off. You can also change the 5 minutes, to
+anything from 1 to 60.
+
+Rebuilding your channel list? Do it yourself, trust whoever is doing it first, or turn
+Anti-nuke off until they are done.
+
+## Trusted people and bots
+
+Trusted people are never stopped. You and Braven always are, so you do not need to add
+yourself.
+
+**Trust your other bots before you choose anything but Tell me.** A ticket bot or a
+temporary voice channel bot creates and deletes channels all day, and would be kicked for
+doing its job. The dashboard lists the bots that can manage channels, roles or bans, and
+trusts them in one click. On a very large server Braven may not know every bot, so check
+those two kinds yourself.
+
+Trust people rather than roles where you can. Anyone who can hand out a trusted role
+could try to use it. Braven never gives a trusted role by itself: not on join, not as a
+reward, not from a role panel.
+
+## Going through Braven does not get around it
+
+Bans, kicks and roles given through Braven count for the person who asked for them.
+
+If automod or [warnings that add up](/docs/moderation/warnings) kick or ban as many people
+as your limit allows, you get an alert too. Nobody is stopped, because it was Braven, but
+someone may have changed those rules.
+
+## Only the owner can change it
+
+Every setting, including turning it off, belongs to the server owner. Administrators can
+look, but not touch: otherwise the first thing a stolen admin account would do is switch
+it off.
+
+## Giving roles back
+
+If it was a mistake, press **Give their roles back** in the message Braven sent you, or
+**Give roles back** next to the incident on the dashboard. They get back the roles Braven
+took and can do what they did before. This keeps working if Anti-nuke is off or your plan
+has ended: the dashboard then shows you just the incidents with roles to give back.
+
+Until you do, leaving and joining again does not bring back their
+[sticky roles](/docs/members/roles).
+
+<Callout title="What it cannot do" type="warn">
+  Braven can stop the person. It cannot bring back what they deleted. It acts seconds
+  after a limit is reached, so a few channels may be gone before it does.
+</Callout>
+
+## Commands
+
+### `/antinuke`
+
+Stop someone who deletes channels or bans members too fast
+
+| Subcommand | What it does |
+| --- | --- |
+| `/antinuke status` | Show the settings and the last incidents |
+| `/antinuke on` | Switch Anti-nuke on (owner only) |
+| `/antinuke off` | Switch Anti-nuke off (owner only) |
+| `/antinuke response` | What Braven does when someone goes too far (owner only) |
+| `/antinuke limit` | How many times before Braven acts (owner only) |
+| `/antinuke trust` | Never stop this person, or anyone with this role |
+| `/antinuke untrust` | Watch this person or role again |
+| `/antinuke settings` | How long Braven counts for, and where alerts go (owner only) |

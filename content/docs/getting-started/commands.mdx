@@ -3,7 +3,7 @@ title: Commands
 description: Every Braven command, grouped by what it does. Generated from the bot itself, so it cannot drift.
 ---
 
-Braven has 63 commands. You will use about six of them.
+Braven has 68 commands. You will use about six of them.
 
 This page is generated from the bot's own command definitions, so it is always
 exactly what is registered in your server — not a list somebody forgot to update.
@@ -39,6 +39,7 @@ Configure Braven for this server
 | `/setup management-role-add` | Add a management role (sees staff infractions and reports) |
 | `/setup management-role-remove` | Remove a management role |
 | `/setup close-dm` | DM the ticket opener a transcript link and a rating prompt on close |
+| `/setup clear` | Unset a role or channel setting |
 | `/setup show` | Show the current configuration |
 
 ### `/modules`
@@ -69,7 +70,7 @@ Build a message embed
 | Subcommand | What it does |
 | --- | --- |
 | `/embed generate` | Build an embed and post it |
-| `/embed edit` | Edit an embed Braven posted in this channel |
+| `/embed edit` | Edit an embed Braven posted |
 
 ### `/plan`
 
@@ -187,7 +188,7 @@ Set and review staff activity quotas
 | `/quota set` | Set the quota for a role |
 | `/quota remove` | Remove the quota from a role |
 | `/quota list` | List quotas in this server |
-| `/quota check` | Run the under-quota report now, without waiting for Monday |
+| `/quota check` | Run the under-quota check now, without waiting for the weekly report |
 
 ### `/infraction`
 
@@ -241,6 +242,7 @@ Preset application types, saved types and application panels
 | `/application type-delete` | Delete a saved type |
 | `/application panel-create` | Start a panel offering several applications |
 | `/application panel-add` | Put an application on a panel |
+| `/application panel-remove` | Take an application off a panel |
 | `/application panel-post` | Post a panel, or update it after changes |
 | `/application panel-list` | Show application panels |
 | `/application panel-delete` | Delete a panel |
@@ -272,6 +274,7 @@ Roles given automatically when someone joins
 | Subcommand | What it does |
 | --- | --- |
 | `/autoroles create` | Give a role to everyone who joins from now on |
+| `/autoroles edit` | Change who gets a join role, its delay or the screening wait |
 | `/autoroles delete` | Stop giving a role on join |
 | `/autoroles list` | Show the roles given on join |
 
@@ -345,6 +348,7 @@ Gate the server behind a verification step
 | Subcommand | What it does |
 | --- | --- |
 | `/verification setup` | Configure verification |
+| `/verification off` | Switch verification off. The settings are kept. |
 | `/verification embed` | Post the verification message |
 | `/verification lookup` | Has someone verified, and how? |
 
@@ -378,6 +382,39 @@ Moderation actions
 | `/mod slowmode` | Set slowmode in this channel |
 | `/mod lock` | Stop everyone posting in this channel |
 | `/mod edit` | Correct the reason on a case, keeping the old one |
+| `/mod softban` | Kick a member and delete their recent messages |
+| `/mod unlock` | Let everyone post in this channel again |
+| `/mod warnings` | Show the warnings someone has |
+| `/mod clearwarnings` | Void all active warnings someone has |
+| `/mod nick` | Change or remove a nickname |
+| `/mod role-add` | Give someone a role |
+| `/mod role-remove` | Take a role away from someone |
+
+### `/voice`
+
+Disconnect, move, mute or deafen someone in voice
+
+| Subcommand | What it does |
+| --- | --- |
+| `/voice disconnect` | Disconnect someone from voice |
+| `/voice move` | Move someone to another voice channel |
+| `/voice mute` | Server mute someone, until you undo it |
+| `/voice unmute` | Undo a server mute |
+| `/voice deafen` | Server deafen someone, until you undo it |
+| `/voice undeafen` | Undo a server deafen |
+
+### `/lockdown`
+
+Lock every channel at once, and put them back
+
+| Subcommand | What it does |
+| --- | --- |
+| `/lockdown start` | Stop members talking in every channel except tickets |
+| `/lockdown end` | Put every channel back the way it was |
+
+### `/mass-ban`
+
+Ban up to 100 people by ID
 
 ### `/automod`
 
@@ -400,6 +437,7 @@ Raid protection and the new-account gate
 | `/raid on` | Hold every new join for review right now |
 | `/raid off` | Lift raid mode |
 | `/raid config` | Tune the thresholds and the quarantine role |
+| `/raid release` | Let a held member in: removes the quarantine role, adds their join roles |
 | `/raid status` | Show the current settings |
 
 ### `/record`
@@ -416,6 +454,33 @@ Player punishment log
 ### `/mass-unban`
 
 Unban everyone. Cannot be undone.
+
+### `/antinuke`
+
+Stop someone who deletes channels or bans members too fast
+
+| Subcommand | What it does |
+| --- | --- |
+| `/antinuke status` | Show the settings and the last incidents |
+| `/antinuke on` | Switch Anti-nuke on (owner only) |
+| `/antinuke off` | Switch Anti-nuke off (owner only) |
+| `/antinuke response` | What Braven does when someone goes too far (owner only) |
+| `/antinuke limit` | How many times before Braven acts (owner only) |
+| `/antinuke trust` | Never stop this person, or anyone with this role |
+| `/antinuke untrust` | Watch this person or role again |
+| `/antinuke settings` | How long Braven counts for, and where alerts go (owner only) |
+
+### `/logging`
+
+Post what happens in this server to a channel
+
+| Subcommand | What it does |
+| --- | --- |
+| `/logging all` | Turn the log on and send everything to one channel |
+| `/logging set` | Turn one kind of event on or off, or move it to another channel |
+| `/logging ignore` | Leave a channel, a category or a role out of the log |
+| `/logging bots` | Whether to leave bots out of the log |
+| `/logging status` | What is logged, where, and what is going wrong |
 
 ## FiveM
 
@@ -467,6 +532,7 @@ Attach in-game ban logs to player records
 | Subcommand | What it does |
 | --- | --- |
 | `/banevidence setup` | Watch a ban-log channel |
+| `/banevidence off` | Stop reading ban logs. Records already written are kept. |
 
 ### `/sitstracker`
 
@@ -494,7 +560,10 @@ Set up gang priority
 
 | Subcommand | What it does |
 | --- | --- |
-| `/gangpriority setup` | Who may create gangs, and where activity is logged |
+| `/gangpriority setup` | Who manages gangs, where changes are posted, and the strike rules |
+| `/gangpriority view` | Show the gang settings |
+| `/gangpriority tier add` | List a role as a priority tier, below the others |
+| `/gangpriority tier remove` | Take a role off the priority tiers |
 
 ### `/gang`
 
@@ -502,11 +571,13 @@ Create and manage gangs
 
 | Subcommand | What it does |
 | --- | --- |
-| `/gang create` | Create a gang and hand it to an owner |
+| `/gang create` | Create a gang on a priority tier and hand it to an owner |
 | `/gang lookup` | Show a gang, its members and its strikes |
 | `/gang list` | Every gang in this server |
-| `/gang upgrade` | Give a gang more slots, or a different tier role |
-| `/gang delete` | Delete a gang and take the role back |
+| `/gang upgrade` | Give a gang more slots, or a different priority tier |
+| `/gang rename` | Rename a gang |
+| `/gang transfer` | Hand a gang to another of its members |
+| `/gang delete` | Delete a gang and take its tier role back |
 
 ### `/prio`
 
@@ -514,8 +585,8 @@ Gang owners: hand priority to your members
 
 | Subcommand | What it does |
 | --- | --- |
-| `/prio add` | Give someone priority |
-| `/prio remove` | Take priority back |
+| `/prio add` | Give someone a slot in your gang |
+| `/prio remove` | Take a slot back |
 
 ### `/strike`
 
@@ -523,7 +594,7 @@ Strikes against a gang
 
 | Subcommand | What it does |
 | --- | --- |
-| `/strike add` | Strike a gang. The reason is shown to them. |
+| `/strike add` | Strike a gang. The gang owner is told the reason. |
 | `/strike remove` | Void a strike |
 | `/strike view` | Show a gang’s strikes |
 
@@ -558,6 +629,7 @@ Ask the community
 | --- | --- |
 | `/poll start` | Start a poll |
 | `/poll end` | Close a poll and show the result |
+| `/poll list` | Show open polls |
 
 ### `/giveaway`
 
@@ -643,4 +715,3 @@ Terms nobody may advertise in their status
 | `/statusblacklist add` | Blacklist a term |
 | `/statusblacklist remove` | Stop blacklisting a term |
 | `/statusblacklist list` | Show blacklisted terms |
-

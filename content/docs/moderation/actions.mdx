@@ -1,6 +1,6 @@
 ---
 title: Moderation actions
-description: "Warn, timeout, kick, ban, purge, slowmode and lock."
+description: "Warn, time out, kick, ban, voice tools, channel tools and locking the whole server."
 ---
 
 The actions themselves are **free on every plan**. A server that cannot remove a
@@ -9,10 +9,55 @@ spammer will not stay installed long enough to upgrade.
 Every action writes a numbered case to the [record log](/docs/moderation/records),
 on every tier — so a server that upgrades later finds its history already there.
 
+## Who can act on whom
+
+A staff member cannot warn, time out, kick or ban someone whose highest role is the
+same as theirs or above it. Nobody can do it to the server owner. Braven's own role has
+to be above the person too, for anything but a warning.
+
+Changing nicknames, giving roles and the voice commands need the matching Discord
+permission as well, such as Manage Nicknames or Move Members. With `/mod role-add` and
+`/mod role-remove`, everyone but the server owner has to rank above the role itself,
+Administrators included.
+
+## Removing someone and their messages
+
+`/mod softban` bans someone and lifts the ban straight away. Their recent messages go
+and so do they, but they can join again with an invite. It is recorded as a kick.
+
+## Warnings
+
+`/mod warnings` shows how many active warnings someone has and what they were for.
+`/mod clearwarnings` voids all of them; they stay on the record, marked void. On Pro,
+[warnings can add up](/docs/moderation/warnings) to a timeout, kick or ban.
+
 ## Channel tools
 
 Purge, slowmode and lock are Pro. `/mod purge` can filter to one member's messages
 rather than clearing everything.
+
+`/mod unlock` works on every plan, and even with the Moderation module off, so a locked
+channel can always be opened again.
+
+## Locking the whole server
+
+`/lockdown start` stops members talking in every channel at once. `/lockdown end` puts
+every channel back the way it was. Both are free and need Administrator.
+
+- **Set your staff roles first** with `/setup staff-add`. Braven refuses to start
+  without one that somebody holds, because your moderators would be locked out too.
+- **Tickets stay open**, so members can still reach you.
+- Channels only staff can see, or where nobody could talk anyway, are left alone.
+- If Braven could not change a channel, it says which. Fix its permissions there and
+  run the command again.
+- `/lockdown end` works even with the Moderation module off.
+
+## Banning a list of people
+
+`/mass-ban` takes up to 100 user IDs and needs Administrator. It shows who will be
+skipped, such as people with a protected role, and asks before it starts. The people it
+bans are not messaged. If [Anti-nuke](/docs/moderation/anti-nuke) is on, it will not
+take you past the ban limit unless the owner trusts you.
 
 <Callout title="/mass-unban cannot be undone">
   It unbans everybody. There is no list of who was unbanned afterwards, because they
@@ -37,6 +82,39 @@ Moderation actions
 | `/mod slowmode` | Set slowmode in this channel |
 | `/mod lock` | Stop everyone posting in this channel |
 | `/mod edit` | Correct the reason on a case, keeping the old one |
+| `/mod softban` | Kick a member and delete their recent messages |
+| `/mod unlock` | Let everyone post in this channel again |
+| `/mod warnings` | Show the warnings someone has |
+| `/mod clearwarnings` | Void all active warnings someone has |
+| `/mod nick` | Change or remove a nickname |
+| `/mod role-add` | Give someone a role |
+| `/mod role-remove` | Take a role away from someone |
+
+### `/voice`
+
+Disconnect, move, mute or deafen someone in voice
+
+| Subcommand | What it does |
+| --- | --- |
+| `/voice disconnect` | Disconnect someone from voice |
+| `/voice move` | Move someone to another voice channel |
+| `/voice mute` | Server mute someone, until you undo it |
+| `/voice unmute` | Undo a server mute |
+| `/voice deafen` | Server deafen someone, until you undo it |
+| `/voice undeafen` | Undo a server deafen |
+
+### `/lockdown`
+
+Lock every channel at once, and put them back
+
+| Subcommand | What it does |
+| --- | --- |
+| `/lockdown start` | Stop members talking in every channel except tickets |
+| `/lockdown end` | Put every channel back the way it was |
+
+### `/mass-ban`
+
+Ban up to 100 people by ID
 
 ### `/mass-unban`
 

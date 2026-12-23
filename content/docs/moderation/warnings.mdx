@@ -1,0 +1,67 @@
+---
+title: When warnings add up
+description: "Time out, kick or ban repeat rule breakers without waiting for staff."
+---
+
+<Callout>This is a **Pro** feature. `/subscribe` to enable it.</Callout>
+
+One warning is a reminder. Three in a month is a pattern. Set what happens at each
+number, and Braven does it the moment someone reaches it, day or night.
+
+Warnings themselves are **free on every plan**. Acting on them automatically is Pro.
+
+## Setting it up
+
+Open **Moderation** on the [dashboard](https://bravenbot.com/dashboard) and find
+**Warnings add up**. Each step reads as a sentence:
+
+> At **3** active warnings in **30** days: **time out** for **1 hour**
+
+You can have up to five steps. A good place to start:
+
+| Active warnings | In | Braven |
+| --- | --- | --- |
+| 3 | 30 days | Times them out for 1 hour |
+| 5 | 30 days | Times them out for 1 day |
+| 7 | 30 days | Bans them |
+
+Each step needs its own number of warnings, and a later step has to be the same as
+the one before it or stricter.
+
+## What counts
+
+**Only warnings given from now on count.** The ones already on record when this feature
+arrived never do.
+
+Warnings given with `/mod warn`, from the dashboard, or by
+[automod](/docs/moderation/automod) all count. These do not:
+
+- Warnings you cleared or voided.
+- Warnings that have expired.
+- Warnings typed in later with **Add record**, such as old ones from another bot.
+
+## Making warnings expire
+
+Set **Warnings expire after** to a number of days, and a warning stops counting once
+it is that old. It stays on the person's record. Leave it empty and warnings count
+for as long as the step looks back.
+
+This applies to new warnings only. Changing it does not touch the ones already given.
+
+## Good to know
+
+- **Saving never punishes anyone.** Only a new warning can set off a step.
+- **Protected roles are never punished.** Set them on the same page. Give one to your
+  staff if you do not want automod to time them out.
+- **Each step happens once** as they reach it. Going from 3 warnings to 4 does not
+  repeat the step at 3.
+- **Every action is a normal case**, with "Automatic" as the moderator and the last
+  warning named in the reason. Undo it the way you would undo any other.
+- **Never late.** If Braven was offline and more than an hour has passed, or you have
+  changed the step since, it is skipped.
+
+<Callout title="Braven needs to be able to do it">
+  A timeout needs Moderate Members, a kick needs Kick Members and a ban needs Ban
+  Members. Braven's role also has to sit above the person's highest role. If Discord
+  refuses, the case says so.
+</Callout>

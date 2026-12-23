@@ -57,6 +57,10 @@
         "description": "DM the ticket opener a transcript link and a rating prompt on close"
       },
       {
+        "name": "clear",
+        "description": "Unset a role or channel setting"
+      },
+      {
         "name": "show",
         "description": "Show the current configuration"
       }
@@ -150,7 +154,7 @@
       },
       {
         "name": "check",
-        "description": "Run the under-quota report now, without waiting for Monday"
+        "description": "Run the under-quota check now, without waiting for the weekly report"
       }
     ]
   },
@@ -331,6 +335,34 @@
       {
         "name": "edit",
         "description": "Correct the reason on a case, keeping the old one"
+      },
+      {
+        "name": "softban",
+        "description": "Kick a member and delete their recent messages"
+      },
+      {
+        "name": "unlock",
+        "description": "Let everyone post in this channel again"
+      },
+      {
+        "name": "warnings",
+        "description": "Show the warnings someone has"
+      },
+      {
+        "name": "clearwarnings",
+        "description": "Void all active warnings someone has"
+      },
+      {
+        "name": "nick",
+        "description": "Change or remove a nickname"
+      },
+      {
+        "name": "role-add",
+        "description": "Give someone a role"
+      },
+      {
+        "name": "role-remove",
+        "description": "Take a role away from someone"
       }
     ]
   },
@@ -377,6 +409,10 @@
       {
         "name": "config",
         "description": "Tune the thresholds and the quarantine role"
+      },
+      {
+        "name": "release",
+        "description": "Let a held member in: removes the quarantine role, adds their join roles"
       },
       {
         "name": "status",
@@ -468,7 +504,7 @@
       },
       {
         "name": "edit",
-        "description": "Edit an embed Braven posted in this channel"
+        "description": "Edit an embed Braven posted"
       }
     ]
   },
@@ -480,6 +516,10 @@
       {
         "name": "create",
         "description": "Give a role to everyone who joins from now on"
+      },
+      {
+        "name": "edit",
+        "description": "Change who gets a join role, its delay or the screening wait"
       },
       {
         "name": "delete",
@@ -671,6 +711,10 @@
       {
         "name": "end",
         "description": "Close a poll and show the result"
+      },
+      {
+        "name": "list",
+        "description": "Show open polls"
       }
     ]
   },
@@ -902,6 +946,10 @@
         "description": "Put an application on a panel"
       },
       {
+        "name": "panel-remove",
+        "description": "Take an application off a panel"
+      },
+      {
         "name": "panel-post",
         "description": "Post a panel, or update it after changes"
       },
@@ -1003,6 +1051,10 @@
       {
         "name": "setup",
         "description": "Watch a ban-log channel"
+      },
+      {
+        "name": "off",
+        "description": "Stop reading ban logs. Records already written are kept."
       }
     ]
   },
@@ -1042,7 +1094,24 @@
     "subcommands": [
       {
         "name": "setup",
-        "description": "Who may create gangs, and where activity is logged"
+        "description": "Who manages gangs, where changes are posted, and the strike rules"
+      },
+      {
+        "name": "view",
+        "description": "Show the gang settings"
+      },
+      {
+        "group": "tier",
+        "subs": [
+          {
+            "name": "add",
+            "description": "List a role as a priority tier, below the others"
+          },
+          {
+            "name": "remove",
+            "description": "Take a role off the priority tiers"
+          }
+        ]
       }
     ]
   },
@@ -1053,7 +1122,7 @@
     "subcommands": [
       {
         "name": "create",
-        "description": "Create a gang and hand it to an owner"
+        "description": "Create a gang on a priority tier and hand it to an owner"
       },
       {
         "name": "lookup",
@@ -1065,11 +1134,19 @@
       },
       {
         "name": "upgrade",
-        "description": "Give a gang more slots, or a different tier role"
+        "description": "Give a gang more slots, or a different priority tier"
+      },
+      {
+        "name": "rename",
+        "description": "Rename a gang"
+      },
+      {
+        "name": "transfer",
+        "description": "Hand a gang to another of its members"
       },
       {
         "name": "delete",
-        "description": "Delete a gang and take the role back"
+        "description": "Delete a gang and take its tier role back"
       }
     ]
   },
@@ -1080,11 +1157,11 @@
     "subcommands": [
       {
         "name": "add",
-        "description": "Give someone priority"
+        "description": "Give someone a slot in your gang"
       },
       {
         "name": "remove",
-        "description": "Take priority back"
+        "description": "Take a slot back"
       }
     ]
   },
@@ -1095,7 +1172,7 @@
     "subcommands": [
       {
         "name": "add",
-        "description": "Strike a gang. The reason is shown to them."
+        "description": "Strike a gang. The gang owner is told the reason."
       },
       {
         "name": "remove",
@@ -1160,6 +1237,10 @@
       {
         "name": "setup",
         "description": "Configure verification"
+      },
+      {
+        "name": "off",
+        "description": "Switch verification off. The settings are kept."
       },
       {
         "name": "embed",
@@ -1242,6 +1323,124 @@
       {
         "name": "status",
         "description": "Is the custom instance running?"
+      }
+    ]
+  },
+  {
+    "name": "voice",
+    "description": "Disconnect, move, mute or deafen someone in voice",
+    "module": "moderation",
+    "subcommands": [
+      {
+        "name": "disconnect",
+        "description": "Disconnect someone from voice"
+      },
+      {
+        "name": "move",
+        "description": "Move someone to another voice channel"
+      },
+      {
+        "name": "mute",
+        "description": "Server mute someone, until you undo it"
+      },
+      {
+        "name": "unmute",
+        "description": "Undo a server mute"
+      },
+      {
+        "name": "deafen",
+        "description": "Server deafen someone, until you undo it"
+      },
+      {
+        "name": "undeafen",
+        "description": "Undo a server deafen"
+      }
+    ]
+  },
+  {
+    "name": "lockdown",
+    "description": "Lock every channel at once, and put them back",
+    "module": "moderation",
+    "subcommands": [
+      {
+        "name": "start",
+        "description": "Stop members talking in every channel except tickets"
+      },
+      {
+        "name": "end",
+        "description": "Put every channel back the way it was"
+      }
+    ]
+  },
+  {
+    "name": "mass-ban",
+    "description": "Ban up to 100 people by ID",
+    "module": "moderation",
+    "subcommands": []
+  },
+  {
+    "name": "logging",
+    "description": "Post what happens in this server to a channel",
+    "module": null,
+    "subcommands": [
+      {
+        "name": "all",
+        "description": "Turn the log on and send everything to one channel"
+      },
+      {
+        "name": "set",
+        "description": "Turn one kind of event on or off, or move it to another channel"
+      },
+      {
+        "name": "ignore",
+        "description": "Leave a channel, a category or a role out of the log"
+      },
+      {
+        "name": "bots",
+        "description": "Whether to leave bots out of the log"
+      },
+      {
+        "name": "status",
+        "description": "What is logged, where, and what is going wrong"
+      }
+    ]
+  },
+  {
+    "name": "antinuke",
+    "description": "Stop someone who deletes channels or bans members too fast",
+    "module": null,
+    "subcommands": [
+      {
+        "name": "status",
+        "description": "Show the settings and the last incidents"
+      },
+      {
+        "name": "on",
+        "description": "Switch Anti-nuke on (owner only)"
+      },
+      {
+        "name": "off",
+        "description": "Switch Anti-nuke off (owner only)"
+      },
+      {
+        "name": "response",
+        "description": "What Braven does when someone goes too far (owner only)"
+      },
+      {
+        "name": "limit",
+        "description": "How many times before Braven acts (owner only)"
+      },
+      {
+        "name": "trust",
+        "description": "Never stop this person, or anyone with this role"
+      },
+      {
+        "name": "untrust",
+        "description": "Watch this person or role again"
+      },
+      {
+        "name": "settings",
+        "description": "How long Braven counts for, and where alerts go (owner only)"
       }
     ]
   }
